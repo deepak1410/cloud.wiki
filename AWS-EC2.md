@@ -122,113 +122,112 @@
 	
 *****Study Different type of Load Balancers(Application, Network, Classic)****
 
------------------------------------CloudWatch-EC2--------------------------------	
-=> Metrices available by default for EC2 instance:- CPU related, DISK related, Network related, StatusCheck related 	
-=> By default Standard monitoring = 5 minutes, Detailed monitoring = 1 minute 	
-=> Things we can do with Cloudwatch:- 	
- -> Dashboard: Create monitoring dashboard to see what is happening with your AWS environment 	
- -> Alarm: Create alarm which notifies when any threshold hits.
- -> Event: Events help to respond to state changes in your aws resources. 
- -> Log: Create logs by installing agent 
+## CloudWatch-EC2	
+* Metrices available by default for EC2 instance:- CPU related, DISK related, Network related, StatusCheck related 	
+* By default Standard monitoring = 5 minutes, Detailed monitoring = 1 minute 	
+* Things we can do with Cloudwatch:- 	
+ - Dashboard: Create monitoring dashboard to see what is happening with your AWS environment 	
+ - Alarm: Create alarm which notifies when any threshold hits.
+ - Event: Events help to respond to state changes in your aws resources. 
+ - Log: Create logs by installing agent 
 	
-----------------------------AWS Command Line EC2 Lab---------------------------------
-=> Create a user and give it admin access.
-=> login to aws CLI and enter following commands:
+## AWS Command Line EC2 Lab
+* Create a user and give it admin access.
+* login to aws CLI and enter following commands:
 	-> aws s3 ls : To see all our buckets 
 	-> aws configure : To configure a user if already not done. Provide all the values for configuring new user  
---> To see where the credentials have been stored:-
+* To see where the credentials have been stored:-
 	-> cd ~ : Move to home directory
 	-> ls : See the list of directory 
 	-> cd .aws : .aws is hidden directory there
 	-> ls : 2 files config and credentials would be there where credentials file contains the crednetials. 
 Note: This means Loosing the Private key can enable a hacker to SSH using the commandLine and access these key and access the account.
 
---> Command to view the status of all terminated/running instances in commandLine:- aws ec2 describe-instances
---> To terminate an instance from commandLine: terminate instances --instance-ids #INSTANCE-ID
+- Command to view the status of all terminated/running instances in commandLine:- aws ec2 describe-instances
+- To terminate an instance from commandLine: terminate instances --instance-ids #INSTANCE-ID
 	
----------------------------Identity Access Management Lab---------------------------------	
-=> Different types of Roles:-
- -> AWS service Role:              Roles for various services offered by Amazon 
- -> AWS service Linked Role:       Roles for amazon Lex(Bot) 
- -> Cross Account access Role:	   Role for cross account resources   
- -> Identity Provider Access Role: Role for access from FB, Google account, etc   
+## Identity Access Management Lab	
+* Different types of Roles:-
+ - AWS service Role:              Roles for various services offered by Amazon 
+ - AWS service Linked Role:       Roles for amazon Lex(Bot) 
+ - Cross Account access Role:	   Role for cross account resources   
+ - Identity Provider Access Role: Role for access from FB, Google account, etc   
 	
-=>Note: Whenever you create a role, it is created globally. i.e. Orogin can not be changed. 	
-=>Lab: Created a role with AmazonS3FullAccess policy and applied on ec2 instance. Login to ec2 instance from CLI and able to view all s3 buckets by running the command: aws s3 ls
+* Note: Whenever you create a role, it is created globally. i.e. Orogin can not be changed. 	
+* Lab: Created a role with AmazonS3FullAccess policy and applied on ec2 instance. Login to ec2 instance from CLI and able to view all s3 buckets by running the command: aws s3 ls
 
----------------------------S3 CLI and Region Lab------------------------------------------
-=> To copy files from one S3 bucket to another S3 bucket (may not be in same region) use following command:-
+## S3 CLI and Region Lab
+* To copy files from one S3 bucket to another S3 bucket (may not be in same region) use following command:-
  -> aws s3 cp --recursive s3://BUCKET-NAME	DIRECTORY-NAME(e.g. /home/ec2-user) 
 	(Note: Without region sometimes it can give error. Hence as a best practive use below one always.)
  -> aws s3 cp --recursive s3://BUCKET-NAME	DIRECTORY-NAME --region REGION-NAME 	
 	
 	
--------------------------------Bash Scripting Lab----------------------------------------	
-=> Bash script is a list of AWS command line which runs when EC2 instance first starts up.	
-=> Bash script can be used to automate ec2 web server deployment:-
+## Bash Scripting Lab
+* Bash script is a list of AWS command line which runs when EC2 instance first starts up.	
+* Bash script can be used to automate ec2 web server deployment:-
   -> The scripts are copied in the EC2 Configure instance -> Advanced details and script starts with:-
 	   #!/bin/bash
 	
-=> Command to view the metadata:
+* Command to view the metadata:
   -> curl http://169.254.169.254/latest/meta-data/ 
-  Note: above command will return list of meta-data options which can be further used for getting that metadata.
+* Note: above command will return list of meta-data options which can be further used for getting that metadata.
 	E.g.-> curl http://169.254.169.254/latest/meta-data/public-ipv4
 	
 	
------------------------------Launch Configuration and Auto Scaling Group-----------------------	
-=> Before creating Auto-scalling group, creation of Launch configuration is required.	
+## Launch Configuration and Auto Scaling Group	
+* Before creating Auto-scalling group, creation of Launch configuration is required.	
 	
----------------------------EC2 Placement Group--------------------------------
-=> It is a logical grouping of instances within a single AZ. can't spread accross multiple AZ.
-=> Placement Groups are recommended for applications that benefit from low network latency and high network throughput or both.
-basically for 10GBPS network.	
-=> Only certain types of instances can be launched in a placement group: Compute optimized, GPU, memory optimized, Storage Optimized.
-=> Placement groups can't be merged.
-=> You can't move an existing instance into a placement group. You can create an AMI from the existing instance and then launch a new instance from the AMI into a placement group.	
+## EC2 Placement Group
+* It is a logical grouping of instances within a single AZ. can't spread accross multiple AZ.
+* Placement Groups are recommended for applications that benefit from low network latency and high network throughput or both. basically for 10GBPS network.	
+* Only certain types of instances can be launched in a placement group: Compute optimized, GPU, memory optimized, Storage Optimized.
+* Placement groups can't be merged.
+* You can't move an existing instance into a placement group. You can create an AMI from the existing instance and then launch a new instance from the AMI into a placement group.	
 	
------------------------------EFS Concepts and Lab----------------------------------------	
-=> Amazon EFS(Elastic File System) is a file storage service for Amazon EC2 instances. With Amazon EFS, storage capacity is elastic, growing and shrinking automatically as you add/remove files. 	
-=> One EBS can not be mounted to 2 EC2 instances but one EFS can be mounted to 2 EC2 instances.	
-=> Supports the Network File System V4 protocol(NFSv4)	
-=> You only pay for storage you use. No pre-provisioining is required.	
-=> Can support thousands of concurrent NFS connections.
-=> Data is stored acaross multiple AZ's within a region.
-=> Like S3, it has Read after write consistency however unlike S3 it is Block based storage.	
-=> Instances connect to a file system by using a network interface called a mount target. Each mount target has an IP address, which we assign automatically or you can specify.
-=> EC2 instances and their EFS volumes must be in same security groups.	
-=> With EFS you can set restriction at file level or at directory level.
-=> EFS is currently available in some regions.
-=> To attach EFS with EC2 instance, it should be mount to EC2 using CLI. The command can be copied from amazon console.	
+## EFS Concepts and Lab	
+* Amazon EFS(Elastic File System) is a file storage service for Amazon EC2 instances. With Amazon EFS, storage capacity is elastic, growing and shrinking automatically as you add/remove files. 	
+* One EBS can not be mounted to 2 EC2 instances but one EFS can be mounted to 2 EC2 instances.	
+* Supports the Network File System V4 protocol(NFSv4)	
+* You only pay for storage you use. No pre-provisioining is required.	
+* Can support thousands of concurrent NFS connections.
+* Data is stored acaross multiple AZ's within a region.
+* Like S3, it has Read after write consistency however unlike S3 it is Block based storage.	
+* Instances connect to a file system by using a network interface called a mount target. Each mount target has an IP address, which we assign automatically or you can specify.
+* EC2 instances and their EFS volumes must be in same security groups.	
+* With EFS you can set restriction at file level or at directory level.
+* EFS is currently available in some regions.
+* To attach EFS with EC2 instance, it should be mount to EC2 using CLI. The command can be copied from amazon console.	
 	
-------------------------------Lambda------------------------------------------	
-=> Datacenter -> IAAS -> PAAS -> Containers -> ServerLess
-=> Problem with Infrastructure as service is It was still running on VM and physical machines so managing that was required.    
-	-> Hence Amazon came out with Platform as a service where you can just upload the code and amazon does rest of things for you but still people has to manage OS. 
-	-> Hence containerization came into picture which was lightweight. But people still have to deploy the container on some server and make sure it is running and scalling.
+## Lambda-	
+* Datacenter -> IAAS -> PAAS -> Containers -> ServerLess
+* Problem with Infrastructure as service is It was still running on VM and physical machines so managing that was required.    
+	- Hence Amazon came out with Platform as a service where you can just upload the code and amazon does rest of things for you but still people has to manage OS. 
+	- Hence containerization came into picture which was lightweight. But people still have to deploy the container on some server and make sure it is running and scalling.
 
-=> AWS Lambda is a compute service where you can upload your code and create a Lambda function.
-=> One Lambda expression can call another. Lambda scales out(not up) automatically.
-=> Lambda functions are independent.
-=> AWS Services which are serverless are S3, API Gateway, Lambda, DyanamoDB. EC2 is not serverless.
-=> Pricing: 
-	-> Number of Requests: First 1 million requests are free. $0.20 per million requests thereafter.	
-	-> Duration: $0.000001667 for every GB-secon used. Don't remember the value it may change. There is a threshold on duration. One function can not execute more than 5 minutes. If it does then you will have to split the function in multiple functions.
-=> Advantages:-
-	-> No server
-	-> Continuous Auto Scalling
-	-> Super super super cheap	
-=> Architectures can go extremely complicated. AWS-Xray allows you to debug what is happening.
+* AWS Lambda is a compute service where you can upload your code and create a Lambda function.
+* One Lambda expression can call another. Lambda scales out(not up) automatically.
+* Lambda functions are independent.
+* AWS Services which are serverless are S3, API Gateway, Lambda, DyanamoDB. EC2 is not serverless.
+* Pricing: 
+	- Number of Requests: First 1 million requests are free. $0.20 per million requests thereafter.	
+	- Duration: $0.000001667 for every GB-secon used. Don't remember the value it may change. There is a threshold on duration. One function can not execute more than 5 minutes. If it does then you will have to split the function in multiple functions.
+* Advantages:-
+	- No server
+	- Continuous Auto Scaling
+	- Super super super cheap	
+* Architectures can go extremely complicated. AWS-Xray allows you to debug what is happening.
 	
--------------------------------Lambda Lab----------------------------------------	
-=> While creating the lambda function, the name of handler should be FILE-NAME.FUNCTION-NAME	
-=> Create a Lambda function then create trigger for it. This will create an arn(amazon resource name)
-=> Click on the created API gateway link to open the API gateway. API gateway basically proxy to the lambda function  
-=> Configure the lambda function and save it and then deploy the lambda function.
-=> After deployment one service endpoint will be generated which can be used to invoke the Lambda function.
-=> To create a domain name go to route53 and resgister domain. 
+## Lambda Lab	
+* While creating the lambda function, the name of handler should be FILE-NAME.FUNCTION-NAME	
+* Create a Lambda function then create trigger for it. This will create an arn(amazon resource name)
+* Click on the created API gateway link to open the API gateway. API gateway basically proxy to the lambda function  
+* Configure the lambda function and save it and then deploy the lambda function.
+* After deployment one service endpoint will be generated which can be used to invoke the Lambda function.
+* To create a domain name go to route53 and resgister domain. 
 
 
----------------------------------Poly with API Gateway---------------------------------------
-=> CORS(Cross Origin Resource Sharing):- This method enables invoking an API from a website with different hostname. 
+## Poly with API Gateway
+* CORS(Cross Origin Resource Sharing):- This method enables invoking an API from a website with different hostname. 
 
 *******************************Practice Poly + API Gateway + Alexa skill-set*************************
