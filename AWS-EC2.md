@@ -39,49 +39,47 @@
   + Remember the spot instances:-
     - If you terminate the instance, you pay for the hour. If aws terminates the spot instance, you get the hours in which it was terminated in free.
 	
-=> Some-Terminologies:-
-  -> Security Group: Virtual Firewall
-  -> Volume: Virtual Hard-disk : It exists on EBS.
-  -> Root device volume: This is where actual OS is installed. Similar to C: drive in windows.
-  -> AMI: Amazon Machine Images
+* Some-Terminologies:-
+  + Security Group: Virtual Firewall
+  + Volume: Virtual Hard-disk : It exists on EBS.
+  + Root device volume: This is where actual OS is installed. Similar to C: drive in windows.
+  + AMI: Amazon Machine Images
   
-=> AWS EC2 status check are of 2 types:-
-   -> System Status Check: Checks the AWS system required to run the instance and function properly
-   -> Instance Status Check: Checks and monitor the Network and Software configuration for the instance 
+* AWS EC2 status check are of 2 types:-
+   + System Status Check: Checks the AWS system required to run the instance and function properly
+   + Instance Status Check: Checks and monitor the Network and Software configuration for the instance 
 
-=> Using Amazon default root volume you can not encrypt the volume.	
-=> Termination protection of EC2 instance is Off by default.You must turn it ON.	
-=> On an EBS backed instance, the default action is for the root EBS volume to be deleted when the instance is terminated.	
-=> EBS root volume of default AMI's can not be encrypted.This can be done by 3rd party tool like bitlocker, or by API or using aws console or while creating the API's. 
-=> Additional voume can be encrypted.
+* Using Amazon default root volume you can not encrypt the volume.	
+* Termination protection of EC2 instance is Off by default.You must turn it ON.	
+* On an EBS backed instance, the default action is for the root EBS volume to be deleted when the instance is terminated.	
+* EBS root volume of default AMI's can not be encrypted.This can be done by 3rd party tool like bitlocker, or by API or using aws console or while creating the API's. 
+* Additional volume can be encrypted.
 	
----------------------------Security Group Basics--------------------------------	
-=> Security Group is a virtual firewall and controlling traffic imcoming to your instances.	It is a 1st level of defence system for your instance.
-=> One EC2 instance can be associated with multiple security group.
-=> All inbound traffics(like HTTP, HTTPS, etc) are blocked by default and all outbound traffics are allowed by default.
-	
-=> Any change in security group, e.g. Delete any inbound rule takes in effect immediately. Deleting outbound rule doesn't make any difference as it automatically add outbound rules.
-	
-=> For security group only option is to allow the specified port numbers. There is no option to deny.	
-=> Security groups are STATEFUL	
-   -> If you create an Inbound rule allowing traffic in, that traffic is automatically allowed back out again. 	
-=> You can't block specific IP addresses using security groups, instead use Network Access control Lists.  	
+## Security Group Basics	
+* Security Group is a virtual firewall and controlling traffic incoming to your instances. It is a 1st level of defense system for your instance.
+* One EC2 instance can be associated with multiple security group.
+* All inbound traffics(like HTTP, HTTPS, etc) are blocked by default and all outbound traffics are allowed by default.	
+* Any change in security group, e.g. Delete any inbound rule takes in effect immediately. Deleting outbound rule doesn't make any difference as it automatically add outbound rules.	
+* For security group only option is to allow the specified port numbers. There is no option to deny.	
+* Security groups are STATEFUL	
+   + If you create an Inbound rule allowing traffic in, that traffic is automatically allowed back out again. 	
+* You can't block specific IP addresses using security groups, instead use Network Access control Lists.  	
 
------------------------Deploy and start a web server on EC2---------------------
+## Deploy and start a web server on EC2
 => Commands: 
-	-> yum update -y ->> Update the security
-	-> sudo su ->> Make yourself root user 	
-	-> yum install httpd -y ->> Install Apache 
-	-> cd /var/www/html ->> Change directory to html 
-	->nano index.html ->> Create a file index.html //Create this file and edit in it.
-	->Ctrl+X (Exit) Press Y to save Then Hit Enter.
-	->service httpd start : Start tomcat
-	-> Copy and paste the public IP address in browser and it will show the page created.
-	->service httpd status : Check the staus of tomcat
-	->chkconfig httpd on ->> This is to make sure apache instance is always running when we re-start ec2 instance 
+	`-> yum update -y ->> Update the security`
+	`-> sudo su ->> Make yourself root user 	`
+	`-> yum install httpd -y ->> Install Apache `
+	`-> cd /var/www/html ->> Change directory to html `
+	`->nano index.html ->> Create a file index.html //Create this file and edit in it.`
+	`->Ctrl+X (Exit) Press Y to save Then Hit Enter.`
+	`->service httpd start : Start tomcat`
+	`-> Copy and paste the public IP address in browser and it will show the page created.`
+	`->service httpd status : Check the staus of tomcat`
+	`->chkconfig httpd on ->> This is to make sure apache instance is always running when we re-start ec2 instance `
 	
-	->rm -rf fileName ->> This is to delete a file
-	->echo "some content" > filename ->> This is to write content to a file
+	`->rm -rf fileName ->> This is to delete a file`
+	`->echo "some content" > filename ->> This is to write content to a file`
 	
 	
 	
