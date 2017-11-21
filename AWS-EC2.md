@@ -67,19 +67,29 @@
 
 ## Deploy and start a web server on EC2
 => Commands: 
-	`-> yum update -y ->> Update the security`
-	`-> sudo su ->> Make yourself root user 	`
-	`-> yum install httpd -y ->> Install Apache `
-	`-> cd /var/www/html ->> Change directory to html `
-	`->nano index.html ->> Create a file index.html //Create this file and edit in it.`
-	`->Ctrl+X (Exit) Press Y to save Then Hit Enter.`
-	`->service httpd start : Start tomcat`
-	`-> Copy and paste the public IP address in browser and it will show the page created.`
-	`->service httpd status : Check the staus of tomcat`
-	`->chkconfig httpd on ->> This is to make sure apache instance is always running when we re-start ec2 instance `
+		-> yum update -y ->> Update the security
 	
-	`->rm -rf fileName ->> This is to delete a file`
-	`->echo "some content" > filename ->> This is to write content to a file`
+	-> sudo su ->> Make yourself root user 	
+	
+	-> yum install httpd -y ->> Install Apache 
+	
+	-> cd /var/www/html ->> Change directory to html 
+	
+	->nano index.html ->> Create a file index.html //Create this file and edit in it.
+	
+	->Ctrl+X (Exit) Press Y to save Then Hit Enter.
+	
+	->service httpd start : Start tomcat
+	
+	-> Copy and paste the public IP address in browser and it will show the page created.
+	
+	->service httpd status : Check the staus of tomcat
+	
+	->chkconfig httpd on ->> This is to make sure apache instance is always running when we re-start ec2 instance 
+	
+	->rm -rf fileName ->> This is to delete a file
+	
+	->echo "some content" > filename ->> This is to write content to a file
 	
 	
 	
