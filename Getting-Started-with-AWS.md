@@ -6,45 +6,38 @@
 
 ## Services
 
-# Networking and Content Delivery
+### Networking and Content Delivery
 
-=> VPC: Virtual Private Cloud 
-=> Route53: Amazon's DNS service (here 53 is the DNS port): 
+* VPC: Virtual Private Cloud 
+* Route53: Amazon's DNS service (here 53 is the DNS port): 
 	Note: We register domain through route53
 
-=> Cloud Front: It contains of edge location for data transfer
-=> Direct connect: Connecting to aws directly using data cable instead of internet
-	
-=> EC2: Elastic compute cloud:- Virtual Machine in cloud that runs on AWS
+* Cloud Front: It contains of edge location for data transfer
+* Direct connect: Connecting to aws directly using data cable instead of internet	
+* EC2: Elastic compute cloud:- Virtual Machine in cloud that runs on AWS
+* EC2 Container service:-  This is for cloud container services: (Not in exam)
+* Elastic Beanstalk:- Upload the code in it and automatically it will do rest of the job. This is for Developers exam not for Architect exam 
+* Lightsail: provide simple way to deploy application on aws. (not in exam)
 
-=> EC2 Container service:-  This is for cloud container services: (Not in exam)
+### STORAGE
+* S3:Simple storage service - A place where we can store any object in cloud 
+* Glacier:- Used for data archival and storage. Data stored here doesn't get accessed immediately but it takes 3-4hours.
+* EFS: Elastic File System: This is a file based storeage which one can share
+* Storage Gateway:- Way to connect s3 with own promised data storage 
 
-=> Elastic Beanstalk:- Upload the code in it and automatically it will do rest of the job. This is for Developers exam not for Architect exam 
+### Database
+* RDS:- Relational Database service 
+* DynamoDB:- No Relational Database service 
+* Redshift:- Amazon's Datawarehousing solution
+* Elasticache:- Way of caching data on web 
 
-=> Lightsail: provide simple way to deploy application on aws. (not in exam)
-
----------------------STORAGE------------------------------
-=> S3:Simple storage service - A place where we can store any object in cloud 
-=> Glacier:- Used for data archival and storage. Data stored here doesn't get accessed immediately but it takes 3-4hours.
-=> EFS: Elastic File System: This is a file based storeage which one can share
-=> Storage Gateway:- Way to connect s3 with own promised data storage 
-
-EBS: Elastic Block storage 
-
-------------------------Database-----------------------
-=> RDS:- Relational Database service 
-=> DynamoDB:- No Relational Database service 
-=> Redshift:- Amazon's Datawarehousing solution
-=> Elasticache:- Way of caching data on web 
-
-------------------------Migration-----------------------
-=> Snowball:- upload data from disk to amazon services 
-=> DMS:- Database Migration Service :: Migrate local database to amazon cloud database.
+### Migration
+* Snowball:- upload data from disk to amazon services 
+* DMS:- Database Migration Service :: Migrate local database to amazon cloud database.
 	Supported Technologies: Oracle, Sql, Mysql, postgresql, Ferora, SAP ASC, 
+* SMS:- Server Migration service : It is Similar to DMS but instead of migrating database it does migration to Virtual machine. This can do 50 concurrently at the same time. Not in the exam 
 
-=> SMS:- Server Migration service : It is Similar to DMS but instead of migrating database it does migration to Virtual machine. This can do 50 concurrently at the same time. Not in the exam 
-
-------------------------Analytics------------------------  
+### Analytics  
 => Athena:- This allows to run SQL queries on S3. One can execute SQL queries on CSV, excel, JSON files using Athena where these files can be treated as database. 
 
 => EMR:- Elastic map reduce:- Used to process large amount of data. eg. log analysis, web indexing, 
