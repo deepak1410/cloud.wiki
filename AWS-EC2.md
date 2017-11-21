@@ -93,32 +93,32 @@
 	
 	
 	
-------------------------Raid, Volume and Snapshots--------------------------------	
-=> RAID:- Redundant Array of Independent Disks. This is collection of volumes
-=> How can I take snapshot of RAID array:- Stop the app from writing to disk and then flush all the caches to disk.
+## Raid, Volume and Snapshots	
+* RAID:- Redundant Array of Independent Disks. This is collection of volumes
+* How can I take snapshot of RAID array:- Stop the app from writing to disk and then flush all the caches to disk.
 	a) Freeze the file-system b) Unmaount the RAID array c) Shut down associated EC2 instances 
 	
------------------------AMI Types : EBS vs Instance Store-----------------	
-=> AMIs depends on following things:- OS, Architecture, Root Device types(EBS, Instance Store) 
-=> Go to EC2 -> Launch Instance -> Commmunity AMIs 	
-=> Only one additional instance volume can be attached however multiple EBS volumes can be attached. 
-=> With instance store, we can not stop the instance(we can only reboot and terminate) but we can do stop with EBS volume.[critical difference]. Hence EBS volume is more available than instance store because if underlined host is failed then you will loose the data.
-=> EBS backed instance can be stopped. You will not loose data if instance is stopped.	
-=> All AMIs are categerized as: Either backed by EBS or backed by instance store(Ephemeral Storage).
-=> EBS volume created from amazon EBS snapshot. Instance store volume created from template stored in Amazon S3.	
-=> By default both root volumes will be deleted on termination. However with EBS you can tell amazon to keep it.
+## AMI Types : EBS vs Instance Store	
+* AMIs depends on following things:- OS, Architecture, Root Device types(EBS, Instance Store) 
+* Go to EC2 -> Launch Instance -> Community AMIs 	
+* Only one additional instance volume can be attached however multiple EBS volumes can be attached. 
+* With instance store, we can not stop the instance(we can only reboot and terminate) but we can do stop with EBS volume.[critical difference]. Hence EBS volume is more available than instance store because if underlined host is failed then you will loose the data.
+* EBS backed instance can be stopped. You will not loose data if instance is stopped.	
+* All AMIs are categorized as: Either backed by EBS or backed by instance store(Ephemeral Storage).
+* EBS volume created from amazon EBS snapshot. Instance store volume created from template stored in Amazon S3.	
+* By default both root volumes will be deleted on termination. However with EBS you can tell amazon to keep it.
   
------------------------------Elastic Load Balancer------------------------------	
-=> There are 3 types of Load Balancer:-
+## Elastic Load Balancer
+* There are 3 types of Load Balancer:-
 	a) Application Load Balancer 
 	b) Network Load Balancer
 	c) Classic Load Balancer (Created in Lab: MyclassicELB-1101234320.ap-south-1.elb.amazonaws.com)
 	
-=> Once an ec2 instance is out of service, your ec2 load balancer will not send traffic to ec2 instance. 	
-=> Elastic load balancer doesn not have pre-defined IP address. They are resolved using DNS names only.	
-=> Load Balancer can have multiple subnets where One subnet = One Az
-=> Instances monitored by ELB are reported as: InService, or OutofService 	
-=> Health checks check the health of instance by talking to it 
+* Once an ec2 instance is out of service, your ec2 load balancer will not send traffic to ec2 instance. 	
+* Elastic load balancer does not have pre-defined IP address. They are resolved using DNS names only.	
+* Load Balancer can have multiple subnets where One subnet = One Az
+* Instances monitored by ELB are reported as: InService, or OutofService 	
+* Health checks check the health of instance by talking to it 
 	
 *****Study Different type of Load Balancers(Application, Network, Classic)****
 
