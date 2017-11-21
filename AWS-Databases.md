@@ -1,5 +1,5 @@
------------------------------------Databases-101------------------------------------------------
-=> RDS -> OLTP(Online Transaction Processing) vs Redshift -> OLAP(Online Analytics Processing)
+## Databases-101
+* RDS -> OLTP(Online Transaction Processing) vs Redshift -> OLAP(Online Analytics Processing)
 
 -------------------------------RDS-Instance-Lab-------------------------------------------------
 => For free tier:-
