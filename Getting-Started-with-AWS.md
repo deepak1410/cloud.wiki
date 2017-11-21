@@ -224,47 +224,49 @@
 
 => If hosting static website, the generated endpoint is: http://dpk-lifecycle-bucket.s3-website.ap-south-1.amazonaws.com which contains: http://[bucketName].s3-website.[regionName].amazonaws.com	
 	
+
+***
 	
 ## EC2 : Elastic Compute Cloud
-	
-* It is a webservice which provides resizable compute capacity in the cloud.	
-=> It provides developers tools to build failure resilient applications and isolate themselves from common failure scenarios.	
-=> EC2 options:-
-   ->On Demand: Allow to pay a fixed rate per hour(for windows) per seconds(for Linux) with no commitment
-   ->Reserved: Servered for a period of time but given on some discounts
-   ->Spot: Enable to bid. Good when there is flexible start and end time.
-   ->Dedicated Hosts: Physical EC2 server dedicated for your use. Useful for regulatory requirements that may not support multi-tenancy. Great for licensing which doesn't support multi-tenancy and cloud deployments. can be purchased on-demand/reserved.
 
-=> **EC2 Types Anagram: DR MC GIFT PX : Re-visit
+***
+	
+* It is a webservice which provides re-sizable compute capacity in the cloud.	
+* It provides developers tools to build failure resilient applications and isolate themselves from common failure scenarios.	
+* EC2 options:-
+   + On Demand: Allow to pay a fixed rate per hour(for windows) per seconds(for Linux) with no commitment
+   + Reserved: Servered for a period of time but given on some discounts
+   + Spot: Enable to bid. Good when there is flexible start and end time.
+   + Dedicated Hosts: Physical EC2 server dedicated for your use. Useful for regulatory requirements that may not support multi-tenancy. Great for licensing which doesn't support multi-tenancy and cloud deployments. can be purchased on-demand/reserved.
+ * EC2 Types Anagram: DR MC GIFT PX
    
-----------------------EBS--------------------------	
-=> EBS allows you to create storage volumes and attach them to EC2 cloud. Once attached, you can create a file system on top of these volumes, run a db/OS/application or use them in any other way you would use a block device. It is similar to disk attached to VM. They are placed in specific AZ from where it is automatically replicated to protected from failure. 	
+### EBS	
+* EBS allows you to create storage volumes and attach them to EC2 cloud. Once attached, you can create a file system on top of these volumes, run a db/OS/application or use them in any other way you would use a block device. It is similar to disk attached to VM. They are placed in specific AZ from where it is automatically replicated to protected from failure. 	
 	
-=> EBS Volume Types:- ???
-   ->SSD, General purpose(GP2): Upto 10000 IOPS
-   ->SSD, Provisioned IOPS-101 : More than 10000 IOPS
-   ->HDD, Throughput Optimized - ST1 - Frequently accessed workload
-   ->HDD, Cold SC1 - Less frequently accessed data
-   ->HDD, Magnetic-standard-cheap, infrequently accessed storage
-->> You can not mount 1EBS volume to multile EC2 instances, instead use EFS. This is just like a hard-disk can not be connected to multiple laptops at a time. 
+* EBS Volume Types:-
+   + SSD, General purpose(GP2): Upto 10000 IOPS
+   + SSD, Provisioned IOPS-101 : More than 10000 IOPS
+   + HDD, Throughput Optimized - ST1 - Frequently accessed workload
+   + HDD, Cold SC1 - Less frequently accessed data
+   + HDD, Magnetic-standard-cheap, infrequently accessed storage
+* You can not mount 1EBS volume to multiple EC2 instances, instead use EFS. This is just like a hard-disk can not be connected to multiple laptops at a time. 
 
-=> EC2 instance and corresponding volumes(EBS) can not be in 2 different Availability zone.
-=> By terminating EC2 instance, EBS is not deleted. EBS has to delete separately.
-=> We can modify all the types of EBS except magnetic EBS.
-=> The way to move EC2 Volume from one AZ to another is by creating a snapshot and by creating an AMI from the snapshot or by directly creating AMI from the EC2 then move to separate AZ.
+* EC2 instance and corresponding volumes(EBS) can not be in 2 different Availability zone.
+* By terminating EC2 instance, EBS is not deleted. EBS has to delete separately.
+* We can modify all the types of EBS except magnetic EBS.
+* The way to move EC2 Volume from one AZ to another is by creating a snapshot and by creating an AMI from the snapshot or by directly creating AMI from the EC2 then move to separate AZ.
+* Snapshots exist on S3 and they are point in time copies of volumes.
+* AMI can be created from both Volumes and Snapshots
+* Snapshots of encrypted volumes are encrypted automatically and vice versa with volumes restored from encrypted snapshots.
+* Snapshots can be made public and can be made to be used by any other account.
+* You can share snapshots but only if they are un-encrypted because encryption key is tied to your AWS account.
 
-=> Snapshots exist on S3 and they are point in time copies of volumes.
-=> AMI can be created from both Volumes and Snapshots
-=> Snapshots of encrypted volumes are encrypted automatically and vice versa with volumes restored from encrypted snapshots.
-=> Snapshots can be made public and can be made to be used by any other account.
-=> You can share snapshots but only if they are un-encrypted because encryption key is tied to your AWS account.
-
------------------------EC2 Instance related--------------------   
+## EC2 Instance related  
 	
-=> Important for test:-
-  -> Difference between On-Demand, Spot, Reserved and Dedicated Hosts.
-  -> Remember the spot instances:-
-    ->>If you terminate the instance, you pay for the hour. If aws terminates the spot instance, you get the hours in which it was terminated in free.
+* Important for test:-
+  + Difference between On-Demand, Spot, Reserved and Dedicated Hosts.
+  + Remember the spot instances:-
+    - If you terminate the instance, you pay for the hour. If aws terminates the spot instance, you get the hours in which it was terminated in free.
 	
 => Some-Terminologies:-
   -> Security Group: Virtual Firewall
