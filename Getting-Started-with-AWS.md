@@ -38,33 +38,31 @@
 * SMS:- Server Migration service : It is Similar to DMS but instead of migrating database it does migration to Virtual machine. This can do 50 concurrently at the same time. Not in the exam 
 
 ### Analytics  
-=> Athena:- This allows to run SQL queries on S3. One can execute SQL queries on CSV, excel, JSON files using Athena where these files can be treated as database. 
+* Athena:- This allows to run SQL queries on S3. One can execute SQL queries on CSV, excel, JSON files using Athena where these files can be treated as database. 
+* EMR:- Elastic map reduce:- Used to process large amount of data. eg. log analysis, web indexing, 
+* Cloud search:- search engine fully managed service provided by aws 
+* Elastic search:- Search engine developed using open source framework 
+* Kinesis:- Web streaming and analysing real time data. Can be used for social media analysis, sentiment analysis, market analysis. Terabytes of data per hour can be analysed using it.
+* Data Pipeline:Service that allow to move data from one place to another. e.g. moving data from s3 to dyanamodb
+* Quick Sight:- Business analytics tool used for visualyzing the data in the form of charts and other elements. 
+* AWS Glue:- ?? New 
 
-=> EMR:- Elastic map reduce:- Used to process large amount of data. eg. log analysis, web indexing, 
-=> Cloud search:- search engine fully managed service provided by aws 
-=> Elastic search:- Search engine developed using open source framework 
-=> Kinesis:- Web streaming and analysing real time data. Can be used for social media analysis, sentiment analysis, market analysis. Terabytes of data per hour can be analysed using it.
-=> Data Pipeline:Service that allow to move data from one place to another. e.g. moving data from s3 to dyanamodb
-=> Quick Sight:- Business analytics tool used for visualyzing the data in the form of charts and other elements. 
-=> AWS Glue:- ?? New 
+### Security & Identity
+* IAM(important for exam):- Create, authorize users and do much more using it.
+* Inspector(not important for exam):- Agent which is installed on any VM which used to inspect VM and do security reporting
+* Certificate Managaer:- This gives free SSL certificate
+* Directory services(not important for exam):- Way to connect and use active directory with AWS 
+* WAF(Web application firewall):- This gives application level protection to website like SQL injection, etc.
+* Artifacts:- Get documents for security compliance
 
-------------------------Security & Identity------------------
-=>IAM(important for exam):- Create, authorize users and do much more using it.
-=> Inspector(not important for exam):- Agent which is installed on any VM which used to inspect VM and do security reporting
-=> Certificate Managaer:- This gives free SSL certificate
-=> Directory services(not important for exam):- Way to connect and use active directory with AWS 
-=> WAF(Web application firewall):- This gives application level protection to website like SQL injection, etc.
-=> Artifacts:- Get documents for security compliance
-
----------------------management Tool-----------------
-=> Cloud Watch:- Monitor performance of aws environment like disk utilization, memory utilization, CPU utilization, billing information, etc. 
-=> Cloud Formation(Very important for profession but not for exam):- Turning your infrastructure in cloud 
-=> Cloud trail:- This is used for auditing changes to your aws environment. 
-=> Opswork:- auto deployment using console
-=> Config:- Way to automatically monitoring environment for configs changes and alerting.
-=> Service catalog(Not in exam):- This is mainly for enterprise to build out what service you are authorize within the organization and what not.
-
-=> Trusted Advisor:- This is automated service which scan and gives custom auto-suggestion It makes some recommendations.
+### management Tool
+* Cloud Watch:- Monitor performance of aws environment like disk utilization, memory utilization, CPU utilization, billing information, etc. 
+* Cloud Formation(Very important for profession but not for exam):- Turning your infrastructure in cloud 
+* Cloud trail:- This is used for auditing changes to your aws environment. 
+* Opswork:- auto deployment using console
+* Config:- Way to automatically monitoring environment for configs changes and alerting.
+* Service catalog(Not in exam):- This is mainly for enterprise to build out what service you are authorize within the organization and what not.
+* Trusted Advisor:- This is automated service which scan and gives custom auto-suggestion It makes some recommendations.
 
 ----------------------Application Services------------------
 => Step Functions:- This is to investigate and visualize what's going on inside the application.
