@@ -1,10 +1,10 @@
-=================Data-Centers======================
+## Data-Centers
 
 => Region = Geographical area :: It consists of 2 or more AZ(Availability zone)
 => AZ = Data center.
 => Edge Location = CDN endpoint or point of presence for cloudfront. This is the location where content is cached. They are not just read-only. One can write to them too. Objects are cached for the life of TTL(Time to Live: 24Days).
 
-===============Services================================
+## Services
 
 ------------Networking and Content Delivery-------------
 
