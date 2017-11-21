@@ -64,31 +64,31 @@
 * Service catalog(Not in exam):- This is mainly for enterprise to build out what service you are authorize within the organization and what not.
 * Trusted Advisor:- This is automated service which scan and gives custom auto-suggestion It makes some recommendations.
 
-----------------------Application Services------------------
-=> Step Functions:- This is to investigate and visualize what's going on inside the application.
-=> SWF:- Simple Web Flow service:- Way of co-ordinating automated and humaly tasks together.
-=> API Gateway:- Door to access business logics.
-=> App Stream(not in exam):- way of Streaming desktop application onto your users 
-=> Elastic Transcoder:- This is apply to videos to transcode in all the different formats. This is to make sure it works on all the platforms
+### Application Services
+* Step Functions:- This is to investigate and visualize what's going on inside the application.
+* SWF:- Simple Web Flow service:- Way of co-ordinating automated and humanly tasks together.
+* API Gateway:- Door to access business logics.
+* App Stream(not in exam):- way of Streaming desktop application onto your users 
+* Elastic Transcoder:- This is apply to videos to transcode in all the different formats. This is to make sure it works on all the platforms
 
---------------------Developer Tool-----------------------
-=> Codecommit:- Basically github. It's a way to store code in cloud.
-=> CodeBuild:- Compiling code 
-=> CodeDeploy:- Deploying code
-=> Code Pipeline:- Keeping/Tracking different version of code. 
-=> CodeStar:- ?? 
-=> X-ray:- ?? 
+### Developer Tool
+* Codecommit:- Basically github. It's a way to store code in cloud.
+* CodeBuild:- Compiling code 
+* CodeDeploy:- Deploying code
+* Code Pipeline:- Keeping/Tracking different version of code. 
+* CodeStar:- ?? 
+* X-ray:- ?? 
  
-----------------------Mobile Services-------------------- 
-=> Mobile Hub:- Console for mobile development  
-=> Cognito(not in exam):- Sign-in sign-up to your app. 
-=> Device GFarm:- This is to test mobile app on different devices in cloud to improve quality
-=> Mobile Analytics:- This is to cost effectively analyse mobile app uses data. Way of analyzing mobile data. 
-=> PinPoint:- Similar to Google Analytics. This is to analyse a mobile app data to understand what an app users are doings with app.
+### Mobile Services 
+* Mobile Hub:- Console for mobile development  
+* Cognito(not in exam):- Sign-in sign-up to your app. 
+* Device GFarm:- This is to test mobile app on different devices in cloud to improve quality
+* Mobile Analytics:- This is to cost effectively analyse mobile app uses data. Way of analyzing mobile data. 
+* PinPoint:- Similar to Google Analytics. This is to analyse a mobile app data to understand what an app users are doings with app.
 
----------------------Business Productivity---------------
-=> WorkDocs(Not in exam):- Storing work documents in cloud. Similar to S3 but it has a lot of security in it. 
-=> Workmail(Not in exam):- email related
+### Business Productivity
+* WorkDocs(Not in exam):- Storing work documents in cloud. Similar to S3 but it has a lot of security in it. 
+* Workmail(Not in exam):- email related
 
 
 ---------------------IOT--------------------------
@@ -112,7 +112,6 @@
 => SQS(Simple Queue System):- Queing feature 
 => SES(Simple Email Service):- Email service using aws 
 
-
 ========================IAM: Identity Access Management===================================
 => IAM is universal, it does not apply to regions. Hence location is always selected Global for it. 
 => Root account is simply the account created when first set-up your aws account. It has complete admin access.However New users has no permissions by default when first created. They have Access-Key ID and Secret Access Keys. These secure info can be viewed only once. If we loose them we will have to regenerate them. Better to save them at secured location. 
@@ -130,9 +129,8 @@
 => Roles:- This is required for 4 different purposes:- a) another user access b) programmatic access using ec2 c) Saml
 => Billing Alarm:- To create alarm to make sure you are not spending more than $10 a month	
 
-=================================================================	
-						S3 
-=================================================================	
+	
+## S3 
 => S3 is object based(key-value) storage. Database or OS can not be installed/stored here as for them Block based storage is required.
 => Files can be from 0B to 5TB. There is unlimited storage.
 => Files are stored in Buckets(folder). s3 is universal namespace i.e. names must be unique globally
@@ -226,10 +224,10 @@
 
 => If hosting static website, the generated endpoint is: http://dpk-lifecycle-bucket.s3-website.ap-south-1.amazonaws.com which contains: http://[bucketName].s3-website.[regionName].amazonaws.com	
 	
-======================================================================================================	
-						EC2 : Elastic Compute Cloud
-======================================================================================================	
-=> It is a webservice which provides resizable compute capacity in the cloud.	
+	
+## EC2 : Elastic Compute Cloud
+	
+* It is a webservice which provides resizable compute capacity in the cloud.	
 => It provides developers tools to build failure resilient applications and isolate themselves from common failure scenarios.	
 => EC2 options:-
    ->On Demand: Allow to pay a fixed rate per hour(for windows) per seconds(for Linux) with no commitment
